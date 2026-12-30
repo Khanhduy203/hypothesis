@@ -131,10 +131,30 @@ def integers(
 
     Examples from this strategy will shrink towards zero, and negative values
     will also shrink towards positive (i.e. -n may be replaced by +n).
+
+    Infinite bounds are treated as unbounded on that side, so
+    ``min_value=-math.inf`` and ``max_value=math.inf`` are equivalent to
+    passing ``None``.  The opposite infinities would exclude every integer,
+    and are therefore an error.
     """
     check_valid_bound(min_value, "min_value")
     check_valid_bound(max_value, "max_value")
     check_valid_interval(min_value, max_value, "min_value", "max_value")
+
+    if min_value == -math.inf:
+        min_value = None
+    elif min_value == math.inf:
+        raise InvalidArgument(
+            f"min_value={min_value!r} is not a valid bound, "
+            "because no integer is greater than or equal to infinity."
+        )
+    if max_value == math.inf:
+        max_value = None
+    elif max_value == -math.inf:
+        raise InvalidArgument(
+            f"max_value={max_value!r} is not a valid bound, "
+            "because no integer is less than or equal to negative infinity."
+        )
 
     if min_value is not None:
         if min_value != int(min_value):
