@@ -1113,13 +1113,16 @@ def times(
     min_value: dt.time = dt.time.min,
     max_value: dt.time = dt.time.max,
     *,
-    timezones: SearchStrategy[dt.tzinfo | None] = none(),
+    timezones: SearchStrategy[dt.tzinfo | None] | None = none(),
 ) -> SearchStrategy[dt.time]:
     """times(min_value=datetime.time.min, max_value=datetime.time.max, *, timezones=none())
 
     A strategy for times between ``min_value`` and ``max_value``.
 
-    The ``timezones`` argument is handled as for :py:func:`datetimes`.
+    The ``timezones`` argument is handled as for :py:func:`datetimes`:
+    it must be a strategy that generates either ``None``, for naive
+    times, or :class:`~python:datetime.tzinfo` objects for 'aware' times.
+    Passing ``timezones=None`` is equivalent to ``timezones=none()``.
 
     Examples from this strategy shrink towards midnight, with the timezone
     component shrinking as for the strategy that provided it.
@@ -1131,6 +1134,13 @@ def times(
     if max_value.tzinfo is not None:
         raise InvalidArgument(f"{max_value=} must not have tzinfo")
     check_valid_interval(min_value, max_value, "min_value", "max_value")
+    if timezones is None:
+        timezones = none()
+    elif not isinstance(timezones, SearchStrategy):
+        raise InvalidArgument(
+            f"{timezones=} must be a SearchStrategy that can "
+            "provide tzinfo for times (either None or dt.tzinfo objects)"
+        )
     return TimeStrategy(min_value, max_value, timezones)
 
 

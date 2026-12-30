@@ -162,6 +162,17 @@ def test_naive_times_are_naive(dt):
     assert dt.tzinfo is None
 
 
+@given(times(timezones=None))
+def test_times_with_timezones_none_are_naive(dt):
+    assert dt.tzinfo is None
+
+
+@pytest.mark.parametrize("timezones", [dt.timezone.utc, [dt.timezone.utc], "UTC", 123])
+def test_times_rejects_non_strategy_timezones(timezones):
+    with pytest.raises(InvalidArgument, match="must be a SearchStrategy"):
+        times(timezones=timezones).validate()
+
+
 def test_can_generate_datetime_with_fold_1():
     find_any(datetimes(), lambda d: d.fold)
 

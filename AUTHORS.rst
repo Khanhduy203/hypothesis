@@ -127,6 +127,7 @@ their individual contributions.
 * `Katelyn Gigante <https://github.com/silasary>`_
 * `Katrina Durance <https://github.com/kdurance>`_
 * `kbara <https://www.github.com/kbara>`_
+* `Khanhduy203 <https://github.com/Khanhduy203>`_
 * `Keeri Tramm <keerilynn>`_
 * `Kristian Glass <https://www.github.com/doismellburning>`_
 * `Krzysztof Przybyła <https://github.com/kprzybyla>`_
